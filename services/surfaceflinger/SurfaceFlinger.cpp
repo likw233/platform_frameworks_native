@@ -7719,7 +7719,10 @@ auto SurfaceFlinger::getKernelIdleTimerProperties(PhysicalDisplayId displayId)
             // and is available before the PowerMode::ON
             return {KernelIdleTimerController::HwcApi, timeout};
         }
-        return {std::nullopt, timeout};
+        // HWC claims KernelIdleTimer support but the display does not
+        // report DISPLAY_IDLE_TIMER capability.  Fall through to the
+        // sysprop check instead of returning nullopt, otherwise the
+        // idle timer is never configured and LTPO VRR never activates.
     }
     if (getKernelIdleTimerSyspropConfig(displayId)) {
         return {KernelIdleTimerController::Sysprop, timeout};
