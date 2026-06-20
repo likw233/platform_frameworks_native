@@ -3360,11 +3360,11 @@ void InputDispatcher::prepareDispatchCycleLocked(nsecs_t currentTime,
         const MotionEntry& originalMotionEntry = static_cast<const MotionEntry&>(*eventEntry);
         if (inputTarget.getPointerIds().count() != originalMotionEntry.getPointerCount()) {
             if (!inputTarget.firstDownTimeInTarget.has_value()) {
-                logDispatchStateLocked();
-                LOG(FATAL) << "Splitting motion events requires a down time to be set for the "
-                              "target on connection "
-                           << connection->getInputChannelName() << " for "
-                           << originalMotionEntry.getDescription();
+                ALOGW("Splitting motion events requires a down time to be set for the "
+                      "target on connection %s for %s, dropping event",
+                      connection->getInputChannelName().c_str(),
+                      originalMotionEntry.getDescription().c_str());
+                return;
             }
             std::unique_ptr<MotionEntry> splitMotionEntry =
                     splitMotionEvent(originalMotionEntry, inputTarget.getPointerIds(),
