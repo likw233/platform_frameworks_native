@@ -4416,10 +4416,10 @@ std::unique_ptr<MotionEntry> InputDispatcher::splitMotionEvent(
     // TODO(b/327503168): Move this check inside MotionEvent::split once all callers handle it
     //   correctly.
     if (action == AMOTION_EVENT_ACTION_DOWN && splitDownTime != originalMotionEntry.eventTime) {
-        logDispatchStateLocked();
-        LOG_ALWAYS_FATAL("Split motion event has mismatching downTime and eventTime for "
-                         "ACTION_DOWN, motionEntry=%s, splitDownTime=%" PRId64 "ns",
-                         originalMotionEntry.getDescription().c_str(), splitDownTime);
+        ALOGW("Split motion event has mismatching downTime and eventTime for "
+              "ACTION_DOWN, motionEntry=%s, splitDownTime=%" PRId64 "ns, dropping event",
+              originalMotionEntry.getDescription().c_str(), splitDownTime);
+        return nullptr;
     }
 
     int32_t newId = mIdGenerator.nextId();
