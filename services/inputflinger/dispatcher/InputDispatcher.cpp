@@ -4390,9 +4390,10 @@ std::unique_ptr<MotionEntry> InputDispatcher::splitMotionEvent(
                                /*historySize=*/0, originalMotionEntry.pointerProperties,
                                originalMotionEntry.pointerCoords, pointerIds);
     if (!result.ok()) {
-        logDispatchStateLocked();
-        LOG(FATAL) << "Could not split motion: " << originalMotionEntry
-                   << ", pointers: " << pointerIds << " : " << result.error();
+        ALOGW("Could not split motion: %s, pointers: %s : %s",
+              originalMotionEntry.getDescription().c_str(),
+              pointerIds.to_string().c_str(),
+              result.error().message().c_str());
         return nullptr;
     }
     const auto& [action, pointerProperties, pointerCoords] = *result;
